@@ -46,6 +46,9 @@ def main(argv=None):
         log.info("Loaded: %s", {k: v for k, v in lstats.items() if k != "post_load"})
 
     write_report(checks, lstats, Path("reports/qa_report.md"), source)
+    archive = Path("reports/archive") / f"qa_report_{started:%Y%m%d_%H%M}.md"
+    archive.parent.mkdir(parents=True, exist_ok=True)
+    archive.write_text(Path("reports/qa_report.md").read_text())
     log.info("QA report written to reports/qa_report.md")
     return 1 if failed else 0
 
