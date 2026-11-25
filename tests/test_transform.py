@@ -53,3 +53,10 @@ def test_qa_flags_features_outside_wa():
     checks = {c["check"]: c for c in run_checks(clean, rejects, stats, CFG)}
     assert checks["Features outside WA extent"]["value"] == 1
     assert not checks["Features outside WA extent"]["pass"]
+
+
+def test_area_unit_trailing_full_stop_is_removed():
+    row = _row("M 1/7")
+    row["unit_of_me"] = "HA."
+    clean, _, _ = transform(_frame([row]), CFG)
+    assert clean.area_unit.iloc[0] == "HA"

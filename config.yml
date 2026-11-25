@@ -1,10 +1,8 @@
-# Pipeline configuration.
-# Run `python -m etl.inspect_source <file>` on the real download first, then edit
-# `columns` so each target field points at the matching source field.
+# Pipeline configuration for DMPE Mining Tenements (DMIRS-003), GDA2020 GeoPackage.
 
 source:
-  path: data/raw/mining_tenements.gpkg   # DMIRS-003 GeoPackage from data.wa.gov.au
-  layer: null                            # null = first layer in the file
+  path: data/raw/Mining_Tenements_DMIRS_003_WA_GDA2020_Public_Geopackage/Mining_Tenements_DMIRS_003_WA_GDA2020_Public.gpkg
+  layer: Mining_Tenements_DMIRS_003
 
 database:
   # Postgres.app (macOS): postgresql+psycopg2://localhost:5432/geo
@@ -21,7 +19,7 @@ crs:
 
 key: tenement_id
 
-# target_field: source_field  (source names below are ASSUMED; confirm with etl.inspect_source)
+# target_field: source_field (confirmed with etl.inspect_source on the 2026-11-24 extract)
 columns:
   tenement_id: tenid
   tenement_type: type
@@ -37,7 +35,9 @@ columns:
 date_fields: [grant_date, start_date, end_date]
 
 qa:
-  wa_bbox: [112.0, -36.0, 130.0, -13.0]   # lon_min, lat_min, lon_max, lat_max (generous WA extent)
-  area_tolerance: 0.10                    # flag if computed area differs from legal area by >10%
+  # lon_min, lat_min, lon_max, lat_max. Includes Christmas Island (Indian Ocean
+  # Territories, where WA mining legislation applies), found in the real data at ~105.5E, 10.4S.
+  wa_bbox: [105.0, -36.0, 130.0, -9.5]
+  area_tolerance: 0.10    # flag if computed area differs from legal area by >10%
   allowed_values:
     tenement_status: [LIVE, PENDING]

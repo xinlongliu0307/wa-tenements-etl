@@ -64,7 +64,7 @@ def transform(raw, cfg):
     for col in cfg.get("date_fields", []):
         gdf[col] = pd.to_datetime(gdf[col], errors="coerce").dt.date
     gdf["legal_area"] = pd.to_numeric(gdf["legal_area"], errors="coerce")
-    gdf["area_unit"] = gdf["area_unit"].str.upper()
+    gdf["area_unit"] = gdf["area_unit"].str.upper().str.rstrip(".")  # source uses "HA.", "BL."
 
     # 4. Geometry validity: count, repair, force MultiPolygon
     stats["invalid_geom_before"] = int((~gdf.geom.is_valid & gdf.geom.notna()).sum())
