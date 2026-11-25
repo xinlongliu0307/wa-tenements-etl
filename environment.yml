@@ -1,0 +1,16 @@
+name: wa-tenements-etl
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - geopandas>=1.0
+  - pyogrio
+  - shapely>=2.0
+  - pyproj
+  - sqlalchemy>=2.0
+  - psycopg2
+  - geoalchemy2
+  - pyyaml
+  - matplotlib
+  - pytest
+  - jupyterlab

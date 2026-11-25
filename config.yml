@@ -1,0 +1,43 @@
+# Pipeline configuration.
+# Run `python -m etl.inspect_source <file>` on the real download first, then edit
+# `columns` so each target field points at the matching source field.
+
+source:
+  path: data/raw/mining_tenements.gpkg   # DMIRS-003 GeoPackage from data.wa.gov.au
+  layer: null                            # null = first layer in the file
+
+database:
+  # Postgres.app (macOS): postgresql+psycopg2://localhost:5432/geo
+  # docker-compose:      postgresql+psycopg2://postgres:postgres@localhost:5432/geo
+  url: postgresql+psycopg2://localhost:5432/geo
+  schema: tenements
+  staging_table: stg_mining_tenement
+  core_table: mining_tenement
+  rejects_table: rej_mining_tenement
+
+crs:
+  storage_epsg: 7844     # GDA2020 geographic, as published by DMPE
+  area_epsg: 9473        # GDA2020 Australian Albers (equal-area), for area checks
+
+key: tenement_id
+
+# target_field: source_field  (source names below are ASSUMED; confirm with etl.inspect_source)
+columns:
+  tenement_id: tenid
+  tenement_type: type
+  survey_status: survstatus
+  tenement_status: tenstatus
+  holder_name: holder1
+  grant_date: grantdate
+  start_date: startdate
+  end_date: enddate
+  legal_area: legal_area
+  area_unit: unit_of_me
+
+date_fields: [grant_date, start_date, end_date]
+
+qa:
+  wa_bbox: [112.0, -36.0, 130.0, -13.0]   # lon_min, lat_min, lon_max, lat_max (generous WA extent)
+  area_tolerance: 0.10                    # flag if computed area differs from legal area by >10%
+  allowed_values:
+    tenement_status: [LIVE, PENDING]
