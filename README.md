@@ -120,4 +120,6 @@ Source data: Mining Tenements (DMIRS-003), © State of Western Australia (Depart
 
 ## Author
 
+Initial scaffold drafted with AI assistance; adaptation to the real DMPE data, debugging, analysis and interpretation by Xinlong Liu. Code licensed under MIT (see `LICENSE`).
+
 Xinlong Liu · [GitHub](https://github.com/xinlongliu0307) · [Google Scholar](https://scholar.google.com.au/citations?user=IIbvtFUAAAAJ)
