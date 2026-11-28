@@ -58,3 +58,42 @@ Matched tenements: 30,608. Reference transformation: GDA94 to GDA2020 (1) (with 
 | E 6900535 | -26.05 | 133.47 | 134.40 |
 | L 8000120 | -18.97 | 51.23 | 52.13 |
 
+## 3. Legal-area recording test (miscellaneous licences)
+
+**T1/T3. Count of tenements at exact legal-area values**
+
+| legal_area_ha | misc_licences | other_types |
+|---|---|---|
+| 0.05 | 1 | 0 |
+| 0.08 | 1 | 0 |
+| 0.09 | 8 | 0 |
+| 0.10 | 8 | 0 |
+| 0.11 | 2 | 1 |
+| 0.12 | 0 | 0 |
+| 0.15 | 0 | 1 |
+| 0.20 | 1 | 0 |
+| 0.50 | 8 | 2 |
+| 0.80 | 2 | 1 |
+| 0.90 | 3 | 0 |
+| 1.00 | 93 | 4 |
+| 1.10 | 3 | 3 |
+| 1.20 | 5 | 0 |
+| 1.50 | 4 | 0 |
+| 2.00 | 33 | 5 |
+
+**T2. Mapped area of miscellaneous licences recorded at heaped values**
+
+| legal_area_ha | n | pct_mapped_smaller | pct_mapped_within_10pct | median_mapped_ha | p10_mapped_ha | p90_mapped_ha | n_mismatched |
+|---|---|---|---|---|---|---|---|
+| 0.10 | 8 | 87.50 | 25.00 | 0.01 | 0.01 | 0.12 | 6 |
+| 1.00 | 93 | 69.89 | 65.59 | 1.00 | 0.32 | 1.00 | 32 |
+
+**T4. Width-standardised ratio with and without heaped legal values (unsurveyed)**
+
+| dataset | observed | expected | ratio |
+|---|---|---|---|
+| All | 258 | 161.90 | 1.59 |
+| Excluding legal area in [0.1, 1.0] ha | 220 | 127.00 | 1.73 |
+
+Miscellaneous-licence mismatches at a heaped legal value: 38 of 258.
+
