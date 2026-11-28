@@ -93,14 +93,15 @@ def main():
 
     # Figure 4
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 3.6))
-    small = df[df.legal_ha.between(0.01, 10)]
-    bins = np.logspace(-2, 1, 121)
+    small = df[df.legal_ha.between(0.01, 20)]
+    bins = np.logspace(-2, np.log10(20), 131)
     a.hist(small.loc[small.is_misc, "legal_ha"], bins=bins, color=ORANGE, label="Miscellaneous licence")
     a.hist(small.loc[~small.is_misc, "legal_ha"], bins=bins, color=BLUE, alpha=0.7, label="Other types")
     a.set_xscale("log")
+    a.set_yscale("log")
     a.set_xlabel("Recorded legal area (ha, log scale)")
     a.set_ylabel("Tenements")
-    a.set_title("(a) Recorded legal areas up to 10 ha", loc="left")
+    a.set_title("(a) Recorded legal areas up to 20 ha (log counts)", loc="left")
     a.legend(frameon=False)
     s = df[df.is_misc & (df.legal_r == 1.0)]
     if len(s):

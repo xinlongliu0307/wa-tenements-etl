@@ -81,10 +81,11 @@ python scripts/make_map.py         # reads back from PostGIS and writes reports/
 - Surveyed live tenements match their legal area in 99.9% of cases (5 of 7,036 differ by more than 10%), which validates the equal-area calculation.
 - In unsurveyed tenements the mismatch rate falls with shape width (equivalent width 2A/P): 13.3% of miscellaneous licences and 5.6% of other types below 50 m, and about 0 to 3% from 100 m upwards.
 - Miscellaneous licences are much narrower (median 124 m against 501 m). Mismatched ones are narrower still (28 m) but differ by only 0.9 ha (median), so small boundary differences become large percentages on thin shapes.
-- Width does not explain everything: 258 mismatches were observed against 162 expected from width alone (ratio 1.59), all of the excess in the narrowest class. A column of miscellaneous licences recorded at exactly 1 ha (and 0.1 ha) maps far smaller (Figure 2), which suggests a recording convention for very small titles. This is flagged for confirmation with the data custodian.
+- Width does not explain everything: 258 mismatches were observed against 162 expected from width alone (ratio 1.59), all of the excess in the narrowest class (under 50 m). I tested whether it came from legal areas recorded at set values for very small titles. Legal areas do heap at round values (93 miscellaneous licences at exactly 1.0 ha against 3 at 0.9 ha and 3 at 1.1 ha), but two thirds of these map within 10% of 1 ha, they account for only 38 of the 258 mismatches, and excluding them raises the ratio to 1.73. The recording-convention explanation is therefore rejected. The remaining excess in the narrowest miscellaneous licences is flagged for the data custodian, together with six licences recorded at 0.1 ha that map at about 0.01 ha, a factor of ten that suggests a decimal-place error.
 
 ![Corridor test](reports/findings/fig1_corridor_test.png)
 ![Legal vs computed area](reports/findings/fig2_area_agreement.png)
+![Legal-area recording test](reports/findings/fig4_legal_area_heaping.png)
 
 ### Finding 2. Datum transformation verified; three border anomalies sit in the source data
 
