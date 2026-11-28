@@ -70,11 +70,34 @@ python scripts/make_map.py         # reads back from PostGIS and writes reports/
 
 ## Results on the real DMIRS-003 snapshot
 
-> Fill in after running on the real data: snapshot date, row counts, rejects by reason, geometries repaired, area mismatches found, load time, and one finding worth a closer look.
-
-| Snapshot date | Rows | Rejected | Repaired geometries | Area mismatches > 10% | Load time |
+| Snapshot (extract date) | Rows | Rejected | Repaired geometries | Area mismatches > 10% | End-to-end run |
 |---|---|---|---|---|---|
-| | | | | | |
+| 2026-11-24 | 30,608 | 0 | 0 | 390 of 20,411 comparable (1.9%) | about 3 s |
+
+![Current mining tenements](reports/tenements_map.png)
+
+### Finding 1. Area mismatches are driven mainly by narrow, corridor-like shapes
+
+- Surveyed live tenements match their legal area in 99.9% of cases (5 of 7,036 differ by more than 10%), which validates the equal-area calculation.
+- In unsurveyed tenements the mismatch rate falls with shape width (equivalent width 2A/P): 13.3% of miscellaneous licences and 5.6% of other types below 50 m, and about 0 to 3% from 100 m upwards.
+- Miscellaneous licences are much narrower (median 124 m against 501 m). Mismatched ones are narrower still (28 m) but differ by only 0.9 ha (median), so small boundary differences become large percentages on thin shapes.
+- Width does not explain everything: 258 mismatches were observed against 162 expected from width alone (ratio 1.59), all of the excess in the narrowest class. A column of miscellaneous licences recorded at exactly 1 ha (and 0.1 ha) maps far smaller (Figure 2), which suggests a recording convention for very small titles. This is flagged for confirmation with the data custodian.
+
+![Corridor test](reports/findings/fig1_corridor_test.png)
+![Legal vs computed area](reports/findings/fig2_area_agreement.png)
+
+### Finding 2. Datum transformation verified; three border anomalies sit in the source data
+
+- Median shift GDA94 to GDA2020 is 1.80 m towards 33 degrees (north-north-east) across all 30,608 tenements.
+- Against PROJ's conformal-only transformation, DMPE's GDA2020 product differs by a median 3.2 cm (95th percentile 15.9 cm) on the mainland, where the NTv2 distortion grid applies, and by 0.0 cm for the 12 Christmas Island tenements, outside the grid. Both results confirm the transformation described in the source metadata.
+- 32 tenements drawn on the 129th meridian in GDA94 extend up to 1.0 m east in GDA2020 (median 0.9 m): a datum effect, not an error.
+- Three tenements (E 8001737, E 6900535, L 8000120) already extend 51 to 134 m east of 129 degrees in the GDA94 source, on both the Northern Territory and South Australian stretches of the border. They are flagged for review against the official state boundary.
+
+![Datum check](reports/findings/fig3_datum_check.png)
+
+Full tables: [reports/findings/findings.md](reports/findings/findings.md).
+
+**Datum note.** DMPE holds the geometry in GDA94. The GDA2020 product was transformed with the NTv2 conformal and distortion grid where available, and the 7-parameter conformal transformation elsewhere (source `metadata.txt`).
 
 ## Design decisions
 

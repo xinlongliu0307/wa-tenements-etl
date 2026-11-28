@@ -89,6 +89,7 @@ def corridor_test(cfg, md):
     a.set_ylabel("Area mismatch > 10% (%)")
     a.set_title("(a) Mismatch rate by shape width, unsurveyed tenements", loc="left")
     a.legend(frameon=False)
+    a.set_ylim(0, np.nanmax(t1.pct) * 1.2)  # headroom for the n= labels
     for grp, col in [("Miscellaneous licence", ORANGE), ("Other types", BLUE)]:
         w = np.sort(uns.loc[uns.group == grp, "eq_width_m"].dropna())
         b.step(w, np.arange(1, len(w) + 1) / len(w), color=col, label=f"{grp} (n={len(w):,})")
@@ -104,10 +105,10 @@ def corridor_test(cfg, md):
     # Figure 2: legal vs computed area
     fig, ax = plt.subplots(figsize=(5, 4.6))
     ok = df[~df.mismatched]
-    ax.scatter(ok.legal_ha, ok.calc_ha, s=2, color=GREY, alpha=0.3, lw=0, label=f"Within 10% (n={len(ok):,})")
+    ax.scatter(ok.legal_ha, ok.calc_ha, s=4, color=GREY, alpha=0.5, lw=0, zorder=3, label=f"Within 10% (n={len(ok):,})")
     for grp, col in [("Other types", BLUE), ("Miscellaneous licence", ORANGE)]:
         s = df[df.mismatched & (df.group == grp)]
-        ax.scatter(s.legal_ha, s.calc_ha, s=6, color=col, lw=0, label=f"Mismatch, {grp.lower()} (n={len(s)})")
+        ax.scatter(s.legal_ha, s.calc_ha, s=6, color=col, lw=0, zorder=4, label=f"Mismatch, {grp.lower()} (n={len(s)})")
     lim = [max(1e-3, df[["legal_ha", "calc_ha"]].min().min()), df[["legal_ha", "calc_ha"]].max().max()]
     ax.plot(lim, lim, color="black", lw=0.8, label="1:1")
     for f in (0.9, 1.1):
@@ -154,6 +155,10 @@ def datum_test(gda94, gda2020, md):
     m["shift_m"], m["shift_az_deg"] = dist, np.mod(az, 360)
     t = Transformer.from_crs(4283, 7844, always_xy=True)
     lon_p, lat_p = t.transform(m.lon_94.values, m.lat_94.values)
+    try:  # PROJ chooses the operation at transform time; report the one it used
+        ref = t.get_last_used_operation().description
+    except Exception:
+        ref = t.description
     _, _, res = geod.inv(lon_p, lat_p, m.lon_20.values, m.lat_20.values)
     m["resid_vs_conformal_cm"] = res * 100
     to_m = lambda x, lat: (x - 129.0) * 111320 * np.cos(np.radians(lat))
@@ -207,7 +212,7 @@ def datum_test(gda94, gda2020, md):
     beyond = border[border["class"] == "Already east of 129E in GDA94"].sort_values("east_of_129_m_20", ascending=False)
 
     md += ["## 2. Datum check (GDA94 vs GDA2020 products)", "",
-           f"Matched tenements: {len(m):,}. Reference transformation: {t.description}.", "",
+           f"Matched tenements: {len(m):,}. Reference transformation: {ref}.", "",
            md_table(summary), "",
            "**Tenements extending east of 129°E in GDA2020**", "",
            md_table(btab, "{:.1f}"), "",

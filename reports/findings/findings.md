@@ -36,7 +36,7 @@ Comparable tenements: 20,411; mismatched > 10%: 390. Unsurveyed tenements analys
 
 ## 2. Datum check (GDA94 vs GDA2020 products)
 
-Matched tenements: 30,608. Reference transformation: unavailable until proj_trans is called.
+Matched tenements: 30,608. Reference transformation: GDA94 to GDA2020 (1) (with axis order normalized for visualization).
 
 | group | n | median_shift_m | median_azimuth_deg | median_resid_cm | p95_resid_cm |
 |---|---|---|---|---|---|
